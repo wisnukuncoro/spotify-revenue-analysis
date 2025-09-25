@@ -416,6 +416,86 @@ class ChartFactory:
         return fig
 
 
+def create_drill_down_chart(
+    df: pd.DataFrame,
+    primary_column: str,
+    secondary_column: str,
+    value_column: str,
+    title: str = 'Drill-Down Analysis'
+) -> go.Figure:
+    """
+    Create a sunburst chart for hierarchical drill-down analysis.
+    
+    Args:
+        df: DataFrame with hierarchical data.
+        primary_column: Primary grouping column.
+        secondary_column: Secondary grouping column.
+        value_column: Column containing values.
+        title: Chart title.
+    
+    Returns:
+        Plotly Figure object.
+    """
+    # Aggregate data
+    grouped = df.groupby([primary_column, secondary_column])[value_column].sum().reset_index()
+    
+    fig = px.sunburst(
+        grouped,
+        path=[primary_column, secondary_column],
+        values=value_column,
+        color=value_column,
+        color_continuous_scale=[
+            SPOTIFY_COLORS['secondary'],
+            SPOTIFY_COLORS['student'],
+            SPOTIFY_COLORS['primary']
+        ],
+        title=title
+    )
+    
+    fig.update_layout(
+        paper_bgcolor=SPOTIFY_COLORS['background'],
+        plot_bgcolor=SPOTIFY_COLORS['surface'],
+        font=dict(color=SPOTIFY_COLORS['text'])
+    )
+    
+    logger.info(f"Created drill-down chart: {title}")
+    return fig
+
+
+def apply_chart_filters(
+    fig: go.Figure,
+    show_legend: bool = True,
+    show_grid: bool = True,
+    enable_zoom: bool = True
+) -> go.Figure:
+    """
+    Apply common filter and display options to a chart.
+    
+    Args:
+        fig: Plotly Figure to modify.
+        show_legend: Whether to show legend.
+        show_grid: Whether to show grid lines.
+        enable_zoom: Whether to enable zoom functionality.
+    
+    Returns:
+        Modified Plotly Figure.
+    """
+    fig.update_layout(
+        showlegend=show_legend,
+        xaxis=dict(
+            showgrid=show_grid,
+            gridcolor='rgba(255,255,255,0.1)' if show_grid else None
+        ),
+        yaxis=dict(
+            showgrid=show_grid,
+            gridcolor='rgba(255,255,255,0.1)' if show_grid else None
+        ),
+        dragmode='zoom' if enable_zoom else 'pan'
+    )
+    
+    return fig
+
+
 def save_chart(fig: go.Figure, filename: str, format: str = 'html') -> None:
     """
     Save a chart to file.
