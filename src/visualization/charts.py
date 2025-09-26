@@ -121,6 +121,29 @@ class ChartFactory:
         """
         fig = go.Figure()
         
+        # Handle empty DataFrame
+        if df is None or df.empty:
+            fig.add_annotation(
+                text="No data available",
+                xref="paper", yref="paper",
+                x=0.5, y=0.5,
+                showarrow=False,
+                font=dict(size=16, color=SPOTIFY_COLORS['muted'])
+            )
+            fig.update_layout(
+                template=self.template,
+                title=title,
+                xaxis=dict(visible=False),
+                yaxis=dict(visible=False)
+            )
+            logger.warning(f"Empty data for chart: {title}")
+            return fig
+        
+        # Validate columns exist
+        if date_column not in df.columns or value_column not in df.columns:
+            logger.error(f"Required columns missing: {date_column}, {value_column}")
+            return fig
+        
         # Add main trend line
         fig.add_trace(go.Scatter(
             x=df[date_column],
