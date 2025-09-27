@@ -338,13 +338,15 @@ class ChartFactory:
     
     def create_kpi_cards(
         self,
-        metrics: Dict[str, any]
+        metrics: Dict[str, any],
+        previous_metrics: Optional[Dict[str, any]] = None
     ) -> go.Figure:
         """
-        Create a figure with KPI indicator cards.
+        Create a figure with KPI indicator cards with trend deltas.
         
         Args:
             metrics: Dictionary of metric names and values.
+            previous_metrics: Optional dictionary of previous period metrics for delta calculation.
         
         Returns:
             Plotly Figure object.
@@ -357,24 +359,34 @@ class ChartFactory:
         )
         
         for i, (name, value) in enumerate(metrics.items(), 1):
-            # Format value based on type
-            if isinstance(value, (int, float)):
-                if value > 1e6:
-                    formatted = f"${value/1e6:.1f}M"
-                elif value > 1e3:
-                    formatted = f"${value/1e3:.1f}K"
-                else:
-                    formatted = f"${value:.2f}"
-            else:
-                formatted = str(value)
+            # Calculate delta if previous metrics provided
+            delta_value = None
+            delta_ref = None
+            if previous_metrics and name in previous_metrics:
+                delta_ref = previous_metrics[name]
+                if isinstance(value, (int, float)) and isinstance(delta_ref, (int, float)):
+                    delta_value = value - delta_ref
+            
+            # Configure indicator mode
+            mode = "number+delta" if delta_value is not None else "number"
+            
+            indicator_config = {
+                'mode': mode,
+                'value': value if isinstance(value, (int, float)) else 0,
+                'title': {'text': name, 'font': {'size': 14}},
+                'number': {'font': {'size': 28, 'color': SPOTIFY_COLORS['primary']}}
+            }
+            
+            if delta_value is not None:
+                indicator_config['delta'] = {
+                    'reference': delta_ref,
+                    'valueformat': '.1%' if abs(delta_ref) > 0 and abs(delta_value/delta_ref) < 1 else ',.0f',
+                    'increasing': {'color': SPOTIFY_COLORS['primary']},
+                    'decreasing': {'color': '#FF6B6B'}
+                }
             
             fig.add_trace(
-                go.Indicator(
-                    mode="number",
-                    value=value if isinstance(value, (int, float)) else 0,
-                    title={'text': name, 'font': {'size': 14}},
-                    number={'font': {'size': 28, 'color': SPOTIFY_COLORS['primary']}},
-                ),
+                go.Indicator(**indicator_config),
                 row=1, col=i
             )
         
