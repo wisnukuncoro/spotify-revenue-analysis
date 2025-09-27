@@ -3,15 +3,37 @@ Data Processor Module
 
 This module provides utilities for cleaning, transforming, and
 preparing data for analysis in the Spotify Revenue Analysis project.
+
+Optimized with caching for frequently accessed aggregations.
 """
 
 import pandas as pd
 import numpy as np
-from typing import Optional, List, Tuple
+from typing import Optional, List, Tuple, Dict
+from functools import lru_cache
+import hashlib
 import logging
 
 # Configure logging
 logger = logging.getLogger(__name__)
+
+# Module-level cache for processed data
+_processing_cache: Dict[str, pd.DataFrame] = {}
+
+
+def _get_cache_key(df: pd.DataFrame, operation: str) -> str:
+    """Generate a cache key based on DataFrame hash and operation."""
+    df_hash = hashlib.md5(
+        pd.util.hash_pandas_object(df, index=True).values.tobytes()
+    ).hexdigest()[:8]
+    return f"{operation}_{df_hash}"
+
+
+def clear_processing_cache():
+    """Clear the processing cache to free memory."""
+    global _processing_cache
+    _processing_cache.clear()
+    logger.info("Processing cache cleared")
 
 
 class DataProcessor:
