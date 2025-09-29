@@ -169,7 +169,7 @@ class DataLoader:
     
     def _load_csv(self, file_path: Path) -> pd.DataFrame:
         """
-        Load a CSV file with error handling.
+        Load a CSV file with comprehensive error handling.
         
         Args:
             file_path: Path to the CSV file.
@@ -179,12 +179,38 @@ class DataLoader:
         
         Raises:
             FileNotFoundError: If the file doesn't exist.
+            ValueError: If the file cannot be parsed.
+            PermissionError: If the file cannot be read.
         """
         if not file_path.exists():
+            logger.error(f"Data file not found: {file_path}")
             raise FileNotFoundError(f"Data file not found: {file_path}")
         
-        logger.info(f"Loading data from: {file_path}")
-        return pd.read_csv(file_path)
+        try:
+            logger.info(f"Loading data from: {file_path}")
+            df = pd.read_csv(file_path)
+            
+            # Validate DataFrame is not empty
+            if df.empty:
+                logger.warning(f"Loaded empty DataFrame from: {file_path}")
+            
+            return df
+            
+        except pd.errors.EmptyDataError as e:
+            logger.error(f"Empty or corrupt CSV file: {file_path}")
+            raise ValueError(f"Empty or corrupt CSV file: {file_path}") from e
+            
+        except pd.errors.ParserError as e:
+            logger.error(f"Failed to parse CSV file: {file_path}")
+            raise ValueError(f"Failed to parse CSV file: {file_path}") from e
+            
+        except PermissionError as e:
+            logger.error(f"Permission denied reading file: {file_path}")
+            raise
+        
+        except Exception as e:
+            logger.error(f"Unexpected error loading {file_path}: {e}")
+            raise
     
     def _validate_columns(
         self,
