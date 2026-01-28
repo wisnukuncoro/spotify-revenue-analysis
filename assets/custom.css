@@ -1,0 +1,424 @@
+/* Custom Spotify-inspired styling for the dashboard */
+
+body {
+    background-color: #121212 !important;
+    color: #FFFFFF !important;
+    font-family: 'Circular', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+}
+
+.card {
+    background-color: #282828 !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+.card-header {
+    background-color: #282828 !important;
+    border-bottom: 1px solid #404040 !important;
+    color: #1DB954 !important;
+    font-weight: bold !important;
+}
+
+.nav-link {
+    color: #B3B3B3 !important;
+}
+
+.nav-link.active {
+    color: #1DB954 !important;
+    background-color: transparent !important;
+    border-bottom: 2px solid #1DB954 !important;
+}
+
+.kpi-card {
+    background: linear-gradient(135deg, #282828 0%, #1a1a1a 100%);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+}
+
+.kpi-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #1DB954;
+}
+
+.kpi-label {
+    font-size: 0.9em;
+    color: #B3B3B3;
+    margin-top: 5px;
+}
+
+.filter-section {
+    background-color: #282828;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #FFFFFF !important;
+}
+
+/* ============================================
+   Dash Dropdown Styling - Fix text visibility
+   Using correct selectors for Dash 2.x
+   ============================================ */
+
+/* Force dark styling on ALL dropdown containers */
+.dash-dropdown,
+.Select,
+.Select.is-open,
+.Select.has-value {
+    background-color: #404040 !important;
+}
+
+/* The dropdown control wrapper */
+.Select-control {
+    background-color: #404040 !important;
+    border: 1px solid #555 !important;
+    border-radius: 4px !important;
+    height: 38px !important;
+    cursor: pointer !important;
+}
+
+/* Selected value container */
+.Select-value {
+    background-color: #404040 !important;
+    color: #FFFFFF !important;
+    line-height: 36px !important;
+}
+
+/* Selected value text - THIS IS THE KEY SELECTOR */
+.Select-value-label {
+    color: #FFFFFF !important;
+}
+
+/* Single select value */
+.Select--single > .Select-control .Select-value {
+    color: #FFFFFF !important;
+    background-color: #404040 !important;
+}
+
+.Select--single > .Select-control .Select-value .Select-value-label {
+    color: #FFFFFF !important;
+}
+
+/* Placeholder */
+.Select-placeholder {
+    color: #B3B3B3 !important;
+    line-height: 36px !important;
+}
+
+/* Search input */
+.Select-input {
+    color: #FFFFFF !important;
+    height: 36px !important;
+}
+
+.Select-input > input {
+    color: #FFFFFF !important;
+    background-color: transparent !important;
+}
+
+/* Dropdown arrow */
+.Select-arrow-zone {
+    padding-right: 10px !important;
+}
+
+.Select-arrow {
+    border-color: #B3B3B3 transparent transparent !important;
+}
+
+/* Clear button */
+.Select-clear-zone {
+    color: #B3B3B3 !important;
+}
+
+/* Dropdown menu container - THE DROPDOWN LIST */
+.Select-menu-outer {
+    background-color: #282828 !important;
+    border: 1px solid #404040 !important;
+    border-radius: 4px !important;
+    margin-top: 2px !important;
+    z-index: 9999 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Menu inner wrapper */
+.Select-menu {
+    background-color: #282828 !important;
+    max-height: 200px !important;
+}
+
+/* Individual options in dropdown */
+.Select-option {
+    background-color: #282828 !important;
+    color: #FFFFFF !important;
+    padding: 10px 12px !important;
+    cursor: pointer !important;
+}
+
+/* Hovered/focused option */
+.Select-option.is-focused {
+    background-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+/* Selected option */
+.Select-option.is-selected {
+    background-color: #169C46 !important;
+    color: #FFFFFF !important;
+    font-weight: bold !important;
+}
+
+/* No results message */
+.Select-noresults {
+    background-color: #282828 !important;
+    color: #B3B3B3 !important;
+    padding: 10px 12px !important;
+}
+
+/* Multi-select values */
+.Select--multi .Select-value {
+    background-color: #1DB954 !important;
+    border-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+/* VirtualizedSelect (used by some Dash versions) */
+.VirtualizedSelectOption {
+    background-color: #282828 !important;
+    color: #FFFFFF !important;
+}
+
+.VirtualizedSelectFocusedOption {
+    background-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+.dash-dropdown .Select-arrow,
+.Select-arrow {
+    border-color: #B3B3B3 transparent transparent !important;
+}
+
+/* Dropdown menu container */
+.dash-dropdown .Select-menu-outer,
+.Select-menu-outer {
+    background-color: #282828 !important;
+    border: 1px solid #404040 !important;
+    border-radius: 4px !important;
+    margin-top: 2px !important;
+    z-index: 9999 !important;
+}
+
+/* Menu inner */
+.dash-dropdown .Select-menu,
+.Select-menu {
+    background-color: #282828 !important;
+    max-height: 200px !important;
+}
+
+/* Individual options in dropdown */
+.dash-dropdown .Select-option,
+.Select-option,
+.VirtualizedSelectOption {
+    background-color: #282828 !important;
+    color: #FFFFFF !important;
+    padding: 10px 12px !important;
+}
+
+/* Hovered/focused option */
+.dash-dropdown .Select-option.is-focused,
+.Select-option.is-focused,
+.VirtualizedSelectFocusedOption {
+    background-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+/* Selected option */
+.dash-dropdown .Select-option.is-selected,
+.Select-option.is-selected {
+    background-color: #169C46 !important;
+    color: #FFFFFF !important;
+}
+
+/* No results message */
+.dash-dropdown .Select-noresults,
+.Select-noresults {
+    background-color: #282828 !important;
+    color: #B3B3B3 !important;
+}
+
+/* Clear button */
+.dash-dropdown .Select-clear-zone,
+.Select-clear-zone {
+    color: #B3B3B3 !important;
+}
+
+/* Multi-select values */
+.Select--multi .Select-value {
+    background-color: #1DB954 !important;
+    border-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+/* ============================================
+   DatePickerRange Dark Styling
+   ============================================ */
+
+/* Match height with dropdowns */
+.date-picker-dark .DateRangePickerInput {
+    background-color: #404040 !important;
+    border: 1px solid #555 !important;
+    border-radius: 4px !important;
+    height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.date-picker-dark .DateInput {
+    background-color: transparent !important;
+    width: 90px !important;
+}
+
+.date-picker-dark .DateInput_input {
+    background-color: transparent !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-size: 14px !important;
+    padding: 6px 8px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+}
+
+.DateInput_input {
+    background-color: #404040 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #555 !important;
+}
+
+.DateRangePickerInput {
+    background-color: #404040 !important;
+    border: 1px solid #555 !important;
+}
+
+.DateRangePickerInput_arrow {
+    color: #B3B3B3 !important;
+    padding: 0 5px !important;
+}
+
+.DateRangePickerInput_arrow svg {
+    fill: #B3B3B3 !important;
+}
+
+.CalendarMonth_caption {
+    color: #FFFFFF !important;
+}
+
+.DayPicker {
+    background-color: #282828 !important;
+}
+
+.CalendarMonthGrid {
+    background-color: #282828 !important;
+}
+
+.CalendarMonth {
+    background-color: #282828 !important;
+}
+
+.CalendarDay__default {
+    background-color: #282828 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #404040 !important;
+}
+
+.CalendarDay__selected {
+    background-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+.CalendarDay__selected_span {
+    background-color: #169C46 !important;
+    color: #FFFFFF !important;
+}
+
+.CalendarDay__hovered_span {
+    background-color: #404040 !important;
+    color: #FFFFFF !important;
+}
+
+.DayPickerNavigation_button {
+    background-color: #404040 !important;
+    border: 1px solid #555 !important;
+}
+
+.DayPickerNavigation_svg {
+    fill: #FFFFFF !important;
+}
+
+/* ============================================
+   Navbar Styling
+   ============================================ */
+
+.nav-link-custom {
+    color: #B3B3B3 !important;
+    cursor: pointer !important;
+    padding: 8px 16px !important;
+    transition: color 0.2s ease !important;
+}
+
+.nav-link-custom:hover {
+    color: #1DB954 !important;
+}
+
+.nav-link-custom.active {
+    color: #1DB954 !important;
+    border-bottom: 2px solid #1DB954 !important;
+}
+
+/* ============================================
+   Tabs Styling
+   ============================================ */
+
+.nav-tabs-custom {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.nav-tabs-custom .nav-link {
+    color: #B3B3B3 !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    padding: 10px 20px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.nav-tabs-custom .nav-link:hover {
+    color: #FFFFFF !important;
+    border-bottom: 2px solid #555 !important;
+}
+
+.nav-tabs-custom .nav-link.active {
+    color: #1DB954 !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #1DB954 !important;
+}
+
+/* Tab content */
+.tab-content {
+    background-color: transparent !important;
+}

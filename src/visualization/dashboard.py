@@ -189,7 +189,7 @@ class SpotifyDashboard:
                         options=[{'label': r, 'value': r} for r in regions],
                         value='All',
                         clearable=False,
-                        style={'backgroundColor': '#404040'}
+                        style={'backgroundColor': '#404040', 'color': '#FFFFFF'}
                     )
                 ], md=3),
                 dbc.Col([
@@ -199,26 +199,29 @@ class SpotifyDashboard:
                         options=[{'label': p, 'value': p} for p in plans],
                         value='All',
                         clearable=False,
-                        style={'backgroundColor': '#404040'}
+                        style={'backgroundColor': '#404040', 'color': '#FFFFFF'}
                     )
                 ], md=3),
                 dbc.Col([
-                    html.Label("Year", style={'color': '#B3B3B3'}),
+                    html.Label("Year", style={'color': '#fff'}),
                     dcc.Dropdown(
                         id='year-filter',
                         options=[{'label': str(y), 'value': y} for y in years],
                         value=years[-1] if years else 2024,
                         clearable=False,
-                        style={'backgroundColor': '#404040'}
+                        style={'backgroundColor': '#404040', 'color': '#FFFFFF'}
                     )
                 ], md=3),
                 dbc.Col([
                     html.Label("Date Range", style={'color': '#B3B3B3'}),
                     dcc.DatePickerRange(
                         id='date-range',
-                        start_date=self.subscriptions_df['date'].min() if not self.subscriptions_df.empty else None,
-                        end_date=self.subscriptions_df['date'].max() if not self.subscriptions_df.empty else None,
-                        display_format='YYYY-MM-DD'
+                        start_date='2024-01-01',
+                        end_date='2024-12-31',
+                        min_date_allowed=self.subscriptions_df['date'].min() if not self.subscriptions_df.empty else '2023-01-01',
+                        max_date_allowed=self.subscriptions_df['date'].max() if not self.subscriptions_df.empty else '2024-12-31',
+                        display_format='YYYY-MM-DD',
+                        className='date-picker-dark'
                     )
                 ], md=3)
             ])
@@ -227,8 +230,12 @@ class SpotifyDashboard:
     def _setup_layout(self):
         """Set up the dashboard layout."""
         self.app.layout = html.Div([
-            # Custom CSS
-            html.Style(CUSTOM_CSS),
+            # Custom CSS injected via style tag in a Div
+            html.Div(
+                children=[],
+                style={'display': 'none'},
+                id='custom-css-container'
+            ),
             
             # Header
             dbc.Navbar(
@@ -237,12 +244,12 @@ class SpotifyDashboard:
                         html.Span("🎵 ", style={'marginRight': '10px'}),
                         "Spotify Revenue Dashboard"
                     ], href="/", style={'fontWeight': 'bold', 'fontSize': '1.5em'}),
-                    dbc.Nav([
-                        dbc.NavItem(dbc.NavLink("Overview", href="#overview", active=True)),
-                        dbc.NavItem(dbc.NavLink("Subscriptions", href="#subscriptions")),
-                        dbc.NavItem(dbc.NavLink("Trends", href="#trends")),
-                        dbc.NavItem(dbc.NavLink("Regional", href="#regional"))
-                    ], navbar=True)
+                    dbc.Tabs([
+                        dbc.Tab(label="Overview", tab_id="overview", label_style={'color': '#B3B3B3'}, active_label_style={'color': '#1DB954', 'borderBottom': '2px solid #1DB954'}),
+                        dbc.Tab(label="Subscriptions", tab_id="subscriptions", label_style={'color': '#B3B3B3'}, active_label_style={'color': '#1DB954', 'borderBottom': '2px solid #1DB954'}),
+                        dbc.Tab(label="Trends", tab_id="trends", label_style={'color': '#B3B3B3'}, active_label_style={'color': '#1DB954', 'borderBottom': '2px solid #1DB954'}),
+                        dbc.Tab(label="Regional", tab_id="regional", label_style={'color': '#B3B3B3'}, active_label_style={'color': '#1DB954', 'borderBottom': '2px solid #1DB954'})
+                    ], id="nav-tabs", active_tab="overview", className="nav-tabs-custom")
                 ]),
                 color="#191414",
                 dark=True,
@@ -327,9 +334,11 @@ class SpotifyDashboard:
              Output('regional-chart', 'figure')],
             [Input('region-filter', 'value'),
              Input('plan-filter', 'value'),
-             Input('year-filter', 'value')]
+             Input('year-filter', 'value'),
+             Input('date-range', 'start_date'),
+             Input('date-range', 'end_date')]
         )
-        def update_dashboard(region, plan, year):
+        def update_dashboard(region, plan, year, start_date, end_date):
             """Update all dashboard components based on filters."""
             # Filter data
             df = self.subscriptions_df.copy()
@@ -340,6 +349,12 @@ class SpotifyDashboard:
                 df = df[df['plan_type'] == plan]
             if year:
                 df = df[df['year'] == year]
+            
+            # Apply date range filter
+            if start_date:
+                df = df[df['date'] >= pd.to_datetime(start_date)]
+            if end_date:
+                df = df[df['date'] <= pd.to_datetime(end_date)]
             
             # Calculate KPIs
             if not df.empty:
@@ -418,7 +433,8 @@ class SpotifyDashboard:
 def main():
     """Main entry point for the dashboard."""
     dashboard = SpotifyDashboard()
-    dashboard.run()
+    # debug=False to avoid Python 3.14 compatibility issue with pkgutil.find_loader
+    dashboard.run(debug=False)
 
 
 if __name__ == '__main__':

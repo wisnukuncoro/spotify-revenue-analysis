@@ -79,3 +79,6 @@ data/processed/*
 
 # Personal documentation (not to be pushed)
 docs/USAGE.md
+
+# Deployment documentation
+docs/DEPLOYMENT.md
